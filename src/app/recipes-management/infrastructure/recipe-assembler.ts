@@ -11,19 +11,21 @@ export class RecipeAssembler implements BaseAssembler<Recipe, RecipeResource, Re
   toEntityFromResource(resource: RecipeResource): Recipe {
     return new Recipe({
       id: resource.id, dishName: resource.dishName, active: resource.active ?? true, price: Number(resource.price ?? 0),
+      salePrice: resource.salePrice === null || resource.salePrice === undefined ? null : Number(resource.salePrice),
       ingredients: resource.ingredients.map(line => ({...line, quantityRequired: String(line.quantityRequired)}))
     });
   }
 
   toResourceFromEntity(entity: Recipe): RecipeResource {
-    return {id: entity.id, dishName: entity.dishName.trim(), ingredients: entity.ingredients};
+    return {id: entity.id, dishName: entity.dishName.trim(), ingredients: entity.ingredients, price: entity.price, salePrice: entity.salePrice};
   }
 
   /** Body of POST/PUT /recipes: the API takes the name and unit of each supply from the inventory. */
   toSaveResourceFromEntity(entity: Recipe): SaveRecipeResource {
     return {
       id: entity.id, dishName: entity.dishName.trim(),
-      ingredients: entity.ingredients.map(line => ({inventoryItemId: line.inventoryItemId, quantityRequired: DecimalQuantity.toText(line.quantityRequired)}))
+      ingredients: entity.ingredients.map(line => ({inventoryItemId: line.inventoryItemId, quantityRequired: DecimalQuantity.toText(line.quantityRequired)})),
+      salePrice: entity.salePrice
     };
   }
 

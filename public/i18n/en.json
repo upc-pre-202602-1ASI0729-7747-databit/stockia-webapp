@@ -303,11 +303,13 @@
       "dish-name": "Dish name",
       "supply": "Supply",
       "quantity": "Quantity",
-      "required-quantity": "Required quantity"
+      "required-quantity": "Required quantity",
+      "sale-price": "Sale price (menu)"
     },
     "placeholders": {
       "dish-name": "e.g. Margherita pizza",
-      "supply": "Choose a supply…"
+      "supply": "Choose a supply…",
+      "sale-price": "E.g. 38.00"
     },
     "errors": {
       "line": "Choose a supply.",
@@ -335,7 +337,11 @@
       "EXPIRED": "The available lot is expired. Expired products cannot be sold.",
       "INSUFFICIENT": "There is not enough stock.",
       "numbers": "Needed: {{required}} · Usable: {{available}}"
-    }
+    },
+    "sale-price-hint": "Optional. Used for the earnings of the dashboard.",
+    "sale-price": "Sale price: {{price}}",
+    "unit-profit": "profit per portion {{profit}} (ingredients {{percent}}%)",
+    "no-sale-price": "No sale price: edit it to see its profit."
   },
   "sales": {
     "title": "Sales history",
@@ -373,7 +379,7 @@
   },
   "forecast": {
     "title": "Demand forecast",
-    "description": "Units per dish for the next 7 days, predicted by a Machine Learning model with the sales history, holidays, paydays and the weather forecast.",
+    "description": "Units per dish for today, the next 7 days or the next 30 days, predicted by a Machine Learning model with the sales history, holidays, paydays and the weather forecast.",
     "generate": "Generate new forecast (AI)",
     "generating": "Generating…",
     "generated": "A new forecast was generated.",
@@ -383,7 +389,7 @@
     "weather-label": "Weather",
     "generated-at": "Generated",
     "units-per-day": "Projected units per day",
-    "chart-label": "Projected units for each of the next 7 days",
+    "chart-label": "Projected units for each of the {{days}} days",
     "units": "units",
     "weather": {
       "sunny": "Sunny",
@@ -405,7 +411,15 @@
       "no-dishes": "Create at least one recipe before generating a forecast."
     },
     "per-dish": "Detail per dish",
-    "temperature": "{{temp}} °C · {{rain}} mm"
+    "temperature": "{{temp}} °C · {{rain}} mm",
+    "total-units": "{{count}} units in total",
+    "period": {
+      "label": "Period",
+      "DAY": "Today",
+      "WEEK": "Week",
+      "MONTH": "Month",
+      "days": "{{count}} day(s)"
+    }
   },
   "alerts": {
     "title": "Alerts",
@@ -493,7 +507,7 @@
   },
   "plans": {
     "title": "Upgrade plan",
-    "description": "Compare the plans and pay or renew your subscription with Stripe or PayPal.",
+    "description": "Compare the plans and pay or renew your subscription with Stripe.",
     "catalog": "Available plans",
     "active": "Active plan: {{plan}}",
     "current": "Your current plan",
@@ -503,8 +517,22 @@
     "pay-with": "Pay with {{provider}}",
     "pay-plan-with": "Pay the {{plan}} plan with {{provider}}",
     "activated": "✓ Subscription activated: {{plan}} plan.",
-    "simulated-note": "Simulated payment: no real charges are processed.",
-    "processing": "Processing…"
+    "processing": "Processing…",
+    "upgrade": "Upgrade plan",
+    "ask-admin": "Ask the administrator to upgrade the plan.",
+    "redirecting": "Opening Stripe…",
+    "pay-with-simulated": "Pay with {{provider}} (simulated)",
+    "stripe-note": "Stripe in test mode: pay with the card 4242 4242 4242 4242, any future date and any CVC. No real money is charged.",
+    "checkout-cancelled": "You cancelled the payment in Stripe. Your plan did not change.",
+    "checkout-failed": "The payment could not be confirmed with Stripe.",
+    "chosen-on-landing": "Chosen on the website",
+    "limits": {
+      "users-reached": "Your {{plan}} plan allows at most {{max}} user(s). Upgrade the plan to invite more members.",
+      "users-usage": "Users: {{count}} of {{max}} ({{plan}} plan).",
+      "supplies-reached": "Your {{plan}} plan allows up to {{max}} different supplies. Upgrade the plan to add new ones.",
+      "supplies-usage": "Supplies: {{count}} of {{max}} ({{plan}} plan).",
+      "forecast-locked": "Your {{plan}} plan does not include the AI demand forecast or the weather recommendations."
+    }
   },
   "dashboard": {
     "greeting": "Hello, {{name}}",
@@ -758,5 +786,53 @@
         "body": "Write to soporte@databitecorp.com for questions about these terms."
       }
     }
-  }
+  },
+  "weather": {
+    "title": "Today's weather and what to prepare",
+    "temperature": "Max {{temp}} °C (usual: {{usual}} °C) · {{rain}} mm",
+    "method-ml": "Computed with the Machine Learning model",
+    "method-baseline": "Computed with the weekly average (little history)",
+    "no-change": "Today's weather does not change the expected demand: prepare a normal day.",
+    "list-label": "Recommendations per dish for today's weather",
+    "check-supplies": "Check the stock of: {{supplies}}",
+    "action": {
+      "PREPARE_MORE": "Prepare more {{dish}}: about {{units}} portions",
+      "PREPARE_LESS": "Prepare less {{dish}}: about {{units}} portions",
+      "KEEP": "{{dish}}: about {{units}} portions, like a normal day"
+    },
+    "reason": {
+      "WARM_DISH_COLD_DAY": "It is colder than usual: hot dishes sell more (usually {{usual}}).",
+      "WARM_DISH_RAINY_DAY": "It is raining: hot dishes sell more (usually {{usual}}).",
+      "WARM_DISH_HOT_DAY": "It is hotter than usual: hot dishes sell less (usually {{usual}}).",
+      "COOL_DISH_HOT_DAY": "It is hotter than usual: fresh dishes sell more (usually {{usual}}).",
+      "COOL_DISH_COLD_DAY": "Cold or rainy day: fresh dishes sell less (usually {{usual}}).",
+      "MODEL_WEATHER_EFFECT": "The model learned from your sales that this weather changes the demand of the dish (usually {{usual}}).",
+      "NO_WEATHER_EFFECT": "Today's weather does not affect this dish."
+    }
+  },
+  "earnings": {
+  "title": "Earnings",
+  "period-range": "From {{from}} to {{to}}",
+  "period-label": "Earnings period",
+  "periods": {
+    "DAY": "Today",
+    "WEEK": "7 days",
+    "MONTH": "30 days"
+  },
+  "profit": "Gross profit",
+  "change-up": "{{percent}}% more than the previous period ({{previous}})",
+  "change-down": "{{percent}}% less than the previous period ({{previous}})",
+  "change-same": "No change against the previous period",
+  "revenue": "Sales at menu price",
+  "portions": "{{count}} portions sold",
+  "cost": "Ingredient cost",
+  "cost-note": "What the ingredients sold cost",
+  "margin": "Margin",
+  "margin-note": "Profit over sales",
+  "chart-label": "Profit of each day of the period",
+  "top-dishes": "Dishes that earn the most",
+  "dish-line": "{{dish}}: {{portions}} portions · profit {{profit}} of {{revenue}}",
+  "no-sales": "There are no confirmed sales in this period.",
+  "estimated-note": "Some dishes have no sale price: it was estimated with an ingredient cost of 35% of the price. Set their price in Recipes for an exact result."
+}
 }

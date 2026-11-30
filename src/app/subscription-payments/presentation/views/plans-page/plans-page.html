@@ -7,9 +7,10 @@
   <h2 class="visually-hidden">{{ 'plans.catalog' | translate }}</h2>
   <div class="plans">
     @for (plan of store.plans(); track plan.id) {
-      <mat-card appearance="outlined" class="plan" [class.highlighted]="plan.highlighted">
+      <mat-card appearance="outlined" class="plan" [class.highlighted]="plan.highlighted" [class.suggested]="plan.id === suggestedPlanId()">
         <mat-card-content>
-          @if (plan.highlighted) { <span class="tag tag-warning badge">{{ 'plans.most-popular' | translate }}</span> }
+          @if (plan.id === suggestedPlanId() && !isCurrent(plan)) { <span class="tag tag-info badge">{{ 'plans.chosen-on-landing' | translate }}</span> }
+          @else if (plan.highlighted) { <span class="tag tag-warning badge">{{ 'plans.most-popular' | translate }}</span> }
           <h3>{{ plan.name }}</h3>
           <p class="price">{{ plan.monthlyPrice | money }} <small>{{ 'plans.per-month' | translate }}</small></p>
           <ul>
@@ -21,18 +22,21 @@
             <button mat-stroked-button type="button" [disabled]="store.paying()" (click)="choose(plan, 'NONE')">{{ plan.name }}</button>
           } @else {
             <div class="pay">
-              @for (provider of providers; track provider.method) {
-                <button mat-flat-button type="button" [disabled]="store.paying()" (click)="choose(plan, provider.method)"
-                        [attr.aria-label]="'plans.pay-plan-with' | translate: {plan: plan.name, provider: provider.label}">
-                  @if (processing() === plan.id + '-' + provider.method) { {{ 'plans.processing' | translate }} }
-                  @else { {{ 'plans.pay-with' | translate: {provider: provider.label} }} }
-                </button>
-              }
+              <button mat-flat-button type="button" [disabled]="store.paying()" (click)="payWithStripe(plan)"
+                      [attr.aria-label]="'plans.pay-plan-with' | translate: {plan: plan.name, provider: 'Stripe'}">
+                @if (processing() === plan.id + '-STRIPE') { {{ 'plans.redirecting' | translate }} }
+                @else { {{ 'plans.pay-with' | translate: {provider: 'Stripe'} }} }
+              </button>
+              <button mat-stroked-button type="button" [disabled]="store.paying()" (click)="choose(plan, 'PAYPAL')"
+                      [attr.aria-label]="'plans.pay-plan-with' | translate: {plan: plan.name, provider: 'PayPal'}">
+                @if (processing() === plan.id + '-PAYPAL') { {{ 'plans.processing' | translate }} }
+                @else { {{ 'plans.pay-with-simulated' | translate: {provider: 'PayPal'} }} }
+              </button>
             </div>
           }
         </mat-card-content>
       </mat-card>
     }
   </div>
-  <p class="muted">{{ 'plans.simulated-note' | translate }}</p>
+  <p class="muted">{{ 'plans.stripe-note' | translate }}</p>
 </section>

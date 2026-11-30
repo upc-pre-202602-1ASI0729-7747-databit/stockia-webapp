@@ -303,11 +303,13 @@
       "dish-name": "Nombre del plato",
       "supply": "Insumo",
       "quantity": "Cantidad",
-      "required-quantity": "Cantidad requerida"
+      "required-quantity": "Cantidad requerida",
+      "sale-price": "Precio de venta (carta)"
     },
     "placeholders": {
       "dish-name": "Ej. Pizza Margarita",
-      "supply": "Selecciona un insumo…"
+      "supply": "Selecciona un insumo…",
+      "sale-price": "Ej. 38.00"
     },
     "errors": {
       "line": "Elige un insumo.",
@@ -335,7 +337,11 @@
       "EXPIRED": "El lote disponible está vencido. Los productos vencidos no se pueden vender.",
       "INSUFFICIENT": "No hay stock suficiente.",
       "numbers": "Necesario: {{required}} · Utilizable: {{available}}"
-    }
+    },
+    "sale-price-hint": "Opcional. Se usa para calcular las ganancias del dashboard.",
+    "sale-price": "Precio de venta: {{price}}",
+    "unit-profit": "ganancia por porción {{profit}} (insumos {{percent}}%)",
+    "no-sale-price": "Sin precio de venta: edítalo para ver su ganancia."
   },
   "sales": {
     "title": "Historial de ventas",
@@ -373,7 +379,7 @@
   },
   "forecast": {
     "title": "Predicción de demanda",
-    "description": "Unidades por plato para los próximos 7 días, predichas por un modelo de Machine Learning con el historial de ventas, feriados, quincenas y el pronóstico del clima.",
+    "description": "Unidades por plato para hoy, los próximos 7 días o los próximos 30 días, predichas por un modelo de Machine Learning con el historial de ventas, feriados, quincenas y el pronóstico del clima.",
     "generate": "Generar nueva predicción (IA)",
     "generating": "Generando…",
     "generated": "Se generó una nueva predicción.",
@@ -383,7 +389,7 @@
     "weather-label": "Clima",
     "generated-at": "Generada",
     "units-per-day": "Unidades proyectadas por día",
-    "chart-label": "Unidades proyectadas para cada uno de los próximos 7 días",
+    "chart-label": "Unidades proyectadas para cada uno de los {{days}} días",
     "units": "unidades",
     "weather": {
       "sunny": "Soleado",
@@ -405,7 +411,15 @@
       "no-dishes": "Crea al menos una receta antes de generar una predicción."
     },
     "per-dish": "Detalle por plato",
-    "temperature": "{{temp}} °C · {{rain}} mm"
+    "temperature": "{{temp}} °C · {{rain}} mm",
+    "total-units": "{{count}} unidades en total",
+    "period": {
+      "label": "Periodo",
+      "DAY": "Hoy",
+      "WEEK": "Semana",
+      "MONTH": "Mes",
+      "days": "{{count}} día(s)"
+    }
   },
   "alerts": {
     "title": "Alertas",
@@ -493,7 +507,7 @@
   },
   "plans": {
     "title": "Mejorar plan",
-    "description": "Compara los planes y paga o renueva tu suscripción con Stripe o PayPal.",
+    "description": "Compara los planes y paga o renueva tu suscripción con Stripe.",
     "catalog": "Planes disponibles",
     "active": "Plan activo: {{plan}}",
     "current": "Tu plan actual",
@@ -503,8 +517,22 @@
     "pay-with": "Pagar con {{provider}}",
     "pay-plan-with": "Pagar el plan {{plan}} con {{provider}}",
     "activated": "✓ Suscripción activada: plan {{plan}}.",
-    "simulated-note": "Pago simulado: no se procesan cobros reales.",
-    "processing": "Procesando…"
+    "processing": "Procesando…",
+    "upgrade": "Mejorar plan",
+    "ask-admin": "Pide al administrador que mejore el plan.",
+    "redirecting": "Abriendo Stripe…",
+    "pay-with-simulated": "Pagar con {{provider}} (simulado)",
+    "stripe-note": "Stripe en modo prueba: paga con la tarjeta 4242 4242 4242 4242, cualquier fecha futura y cualquier CVC. No se cobra dinero real.",
+    "checkout-cancelled": "Cancelaste el pago en Stripe. Tu plan no cambió.",
+    "checkout-failed": "No se pudo confirmar el pago con Stripe.",
+    "chosen-on-landing": "Elegido en la web",
+    "limits": {
+      "users-reached": "Tu plan {{plan}} permite máximo {{max}} usuario(s). Mejora el plan para invitar a más miembros.",
+      "users-usage": "Usuarios: {{count}} de {{max}} (plan {{plan}}).",
+      "supplies-reached": "Tu plan {{plan}} permite hasta {{max}} insumos distintos. Mejora el plan para registrar nuevos.",
+      "supplies-usage": "Insumos: {{count}} de {{max}} (plan {{plan}}).",
+      "forecast-locked": "Tu plan {{plan}} no incluye la predicción de demanda con IA ni las recomendaciones por clima."
+    }
   },
   "dashboard": {
     "greeting": "Hola, {{name}}",
@@ -758,5 +786,52 @@
         "body": "Escribe a soporte@databitecorp.com para consultas sobre estos términos."
       }
     }
+  },
+  "weather": {
+  "title": "Clima de hoy y qué preparar",
+  "temperature": "Máx. {{temp}} °C (lo usual: {{usual}} °C) · {{rain}} mm",
+  "method-ml": "Calculado con el modelo de Machine Learning",
+  "method-baseline": "Calculado con el promedio semanal (poco historial)",
+  "no-change": "El clima de hoy no cambia la demanda esperada: prepara lo de un día normal.",
+  "list-label": "Recomendaciones por plato según el clima de hoy",
+  "check-supplies": "Revisa el stock de: {{supplies}}",
+  "action": {
+    "PREPARE_MORE": "Prepara más {{dish}}: unas {{units}} porciones",
+    "PREPARE_LESS": "Prepara menos {{dish}}: unas {{units}} porciones",
+    "KEEP": "{{dish}}: unas {{units}} porciones, como un día normal"
+  },
+  "reason": {
+    "WARM_DISH_COLD_DAY": "Hace más frío que lo usual: los platos calientes se venden más (normalmente {{usual}}).",
+    "WARM_DISH_RAINY_DAY": "Hoy llueve: los platos calientes se venden más (normalmente {{usual}}).",
+    "WARM_DISH_HOT_DAY": "Hace más calor que lo usual: los platos calientes se venden menos (normalmente {{usual}}).",
+    "COOL_DISH_HOT_DAY": "Hace más calor que lo usual: los platos frescos se venden más (normalmente {{usual}}).",
+    "COOL_DISH_COLD_DAY": "Día frío o lluvioso: los platos frescos se venden menos (normalmente {{usual}}).",
+    "MODEL_WEATHER_EFFECT": "El modelo aprendió de tus ventas que este clima cambia la demanda del plato (normalmente {{usual}}).",
+    "NO_WEATHER_EFFECT": "El clima de hoy no afecta a este plato."
   }
+},"earnings": {
+  "title": "Ganancias",
+  "period-range": "Del {{from}} al {{to}}",
+  "period-label": "Periodo de las ganancias",
+  "periods": {
+    "DAY": "Hoy",
+    "WEEK": "7 días",
+    "MONTH": "30 días"
+  },
+  "profit": "Ganancia bruta",
+  "change-up": "{{percent}}% más que el periodo anterior ({{previous}})",
+  "change-down": "{{percent}}% menos que el periodo anterior ({{previous}})",
+  "change-same": "Sin cambio frente al periodo anterior",
+  "revenue": "Ventas a precio de carta",
+  "portions": "{{count}} porciones vendidas",
+  "cost": "Costo de insumos",
+  "cost-note": "Lo que costaron los ingredientes vendidos",
+  "margin": "Margen",
+  "margin-note": "Ganancia sobre ventas",
+  "chart-label": "Ganancia de cada día del periodo",
+  "top-dishes": "Platos que más ganan",
+  "dish-line": "{{dish}}: {{portions}} porciones · ganancia {{profit}} de {{revenue}}",
+  "no-sales": "No hay ventas confirmadas en este periodo.",
+  "estimated-note": "Algunos platos no tienen precio de venta: se estimó con un costo de insumos del 35% del precio. Ponles precio en Recetas para un cálculo exacto."
+}
 }

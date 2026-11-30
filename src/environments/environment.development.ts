@@ -16,5 +16,6 @@ export const environment = {
   platformProviderAlertsEndpointPath: '/alerts',
   platformProviderDemandForecastsEndpointPath: '/demand-forecasts',
   platformProviderRecommendationsEndpointPath: '/recommendations',
+  platformProviderWeatherRecommendationsEndpointPath: '/weather-recommendations',
   platformProviderDashboardEndpointPath: '/dashboard'
 };

@@ -3,10 +3,13 @@ import {firstValueFrom} from 'rxjs';
 import {MlRecommendationsApi} from '../infrastructure/ml-recommendations-api';
 import {DemandForecast} from '../domain/model/demand-forecast.entity';
 import {Recommendation} from '../domain/model/recommendation.entity';
+import {ForecastPeriod} from '../domain/model/forecast-period';
+import {TodayWeather} from '../domain/model/today-weather.entity';
 import {ApiError} from '../../shared/infrastructure/api-error';
 
 /**
- * State of ML &amp; Recommendations: the latest demand forecast and the recommendations it produced.
+ * State of ML &amp; Recommendations: the latest demand forecast (a day, a week or a month), the
+ * recommendations it produced and the weather recommendations of today.
  * @author DataBit
  */
 @Service()
@@ -17,12 +20,16 @@ export class MlRecommendationsStore {
   private readonly loadingForecastSignal = signal<boolean>(false);
   private readonly generatingSignal = signal<boolean>(false);
   private readonly loadingRecommendationsSignal = signal<boolean>(false);
+  private readonly weatherSignal = signal<TodayWeather | null>(null);
+  private readonly loadingWeatherSignal = signal<boolean>(false);
 
   readonly forecast = this.forecastSignal.asReadonly();
   readonly recommendations = this.recommendationsSignal.asReadonly();
   readonly loadingForecast = this.loadingForecastSignal.asReadonly();
   readonly generating = this.generatingSignal.asReadonly();
   readonly loadingRecommendations = this.loadingRecommendationsSignal.asReadonly();
+  readonly weather = this.weatherSignal.asReadonly();
+  readonly loadingWeather = this.loadingWeatherSignal.asReadonly();
   readonly pendingRecommendations = computed(() => this.recommendationsSignal().filter(recommendation => !recommendation.applied));
 
   /** Loads the latest forecast; 404 just means none was generated yet. */
@@ -37,16 +44,24 @@ export class MlRecommendationsStore {
       .finally(() => this.loadingForecastSignal.set(false));
   }
 
-  /** Asks the API for a new forecast (it also refreshes the recommendations). */
-  async generateForecast(): Promise<DemandForecast> {
+  /** Asks the API for a new forecast of the period (it also refreshes the recommendations). */
+  async generateForecast(period: ForecastPeriod = 'WEEK'): Promise<DemandForecast> {
     this.generatingSignal.set(true);
     try {
-      const forecast = await firstValueFrom(this.mlApi.generateForecast(7));
+      const forecast = await firstValueFrom(this.mlApi.generateForecast(period));
       this.forecastSignal.set(forecast);
       return forecast;
     } finally {
       this.generatingSignal.set(false);
     }
+  }
+
+  /** Weather of today and what to prepare; computed again by the API on every call. */
+  loadTodayWeather(): Promise<void> {
+    this.loadingWeatherSignal.set(true);
+    return firstValueFrom(this.mlApi.getTodayWeather())
+      .then(weather => this.weatherSignal.set(weather))
+      .finally(() => this.loadingWeatherSignal.set(false));
   }
 
   loadRecommendations(): Promise<void> {

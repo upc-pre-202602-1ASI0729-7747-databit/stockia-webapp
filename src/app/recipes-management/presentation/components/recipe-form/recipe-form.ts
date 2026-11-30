@@ -15,8 +15,8 @@ import {ErrorMessagePipe} from '../../../../shared/presentation/pipes/error-mess
 import {AppValidators} from '../../../../shared/presentation/validators';
 
 /**
- * Dialog to create or edit a recipe: the dish name and its ingredient lines (supply and quantity per
- * portion). The API takes the name and unit of each supply from the inventory.
+ * Dialog to create or edit a recipe: the dish name, its menu price (optional) and its ingredient lines
+ * (supply and quantity per portion). The API takes the name and unit of each supply from the inventory.
  * @author DataBit
  */
 @Component({
@@ -37,6 +37,7 @@ export class RecipeForm {
   protected readonly supplies = computed(() => this.stockStore.items());
   protected readonly form = this.formBuilder.nonNullable.group({
     dishName: [this.recipe?.dishName ?? '', Validators.required],
+    salePrice: [this.recipe?.salePrice === null || this.recipe?.salePrice === undefined ? '' : String(this.recipe.salePrice), AppValidators.quantity()],
     ingredients: this.formBuilder.array<FormGroup>([])
   });
 
@@ -79,7 +80,8 @@ export class RecipeForm {
         quantityRequired: String(line['quantityRequired']).trim()};
     });
     try {
-      const saved = await this.recipesStore.saveRecipe(new Recipe({id: this.recipe?.id ?? 0, dishName: value.dishName, ingredients}));
+      const salePrice = String(value.salePrice).trim() === '' ? null : Number(String(value.salePrice).replace(',', '.'));
+      const saved = await this.recipesStore.saveRecipe(new Recipe({id: this.recipe?.id ?? 0, dishName: value.dishName, ingredients, salePrice}));
       this.notifications.success(this.recipe ? 'recipes.updated' : 'recipes.created', {name: saved.dishName});
       this.dialogRef.close(saved);
     } catch (error) {

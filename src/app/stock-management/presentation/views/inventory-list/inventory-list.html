@@ -3,6 +3,13 @@
     <div><h1>{{ 'inventory.title' | translate }}</h1><p>{{ 'inventory.description' | translate }}</p></div>
     <button mat-flat-button type="button" (click)="openForm()"><mat-icon>add</mat-icon>{{ 'inventory.new' | translate }}</button>
   </header>
+  @if (subscriptionStore.limits(); as limits) {
+    @if (!limits.allowsSupplies(supplies())) {
+      <app-plan-limit-banner message="plans.limits.supplies-reached" [params]="{plan: limits.planName, max: limits.maxSupplies}"/>
+    } @else if (limits.maxSupplies !== null) {
+      <p class="muted">{{ 'plans.limits.supplies-usage' | translate: {count: supplies(), max: limits.maxSupplies, plan: limits.planName} }}</p>
+    }
+  }
   @if (store.loading()) { <mat-progress-bar mode="indeterminate" [attr.aria-label]="'common.loading' | translate"/> }
   <div class="table-wrapper">
     <table mat-table [dataSource]="store.items()" [attr.aria-label]="'inventory.table-label' | translate">

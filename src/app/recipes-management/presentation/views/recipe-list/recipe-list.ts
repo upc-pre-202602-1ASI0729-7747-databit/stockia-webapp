@@ -27,10 +27,11 @@ import {QuantityPipe} from '../../../../shared/presentation/pipes/quantity.pipe'
   imports: [MatCardModule, MatButtonModule, MatIconModule, MatTooltipModule, MatProgressBarModule, TranslatePipe, MoneyPipe, QuantityPipe],
   templateUrl: './recipe-list.html',
   styles: `.recipes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-    .head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; } h3 { margin: 0; color: #14301f; }
-    ul { padding-left: 18px; margin: 8px 0; } .price { font-size: 1.3rem; font-weight: 700; color: #1f4631; margin: 0; }
-    mat-card-actions { display: flex; flex-wrap: wrap; gap: 4px; }
-    mat-card.sold { outline: 3px solid #2e7d32; background: #e8f5e9; transition: background 0.3s; }`
+  .head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; } h3 { margin: 0; color: #14301f; }
+  ul { padding-left: 18px; margin: 8px 0; } .price { font-size: 1.3rem; font-weight: 700; color: #1f4631; margin: 0; }
+  .sale { margin: 8px 0 0; font-size: 0.9rem; color: #14301f; }
+  mat-card-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+  mat-card.sold { outline: 3px solid #2e7d32; background: #e8f5e9; transition: background 0.3s; }`
 })
 export class RecipeList implements OnInit {
   protected readonly store = inject(RecipesManagementStore);
@@ -78,7 +79,7 @@ export class RecipeList implements OnInit {
 
   protected remove(recipe: Recipe): void {
     this.dialog.open(ConfirmDialog, {data: {title: 'recipes.delete-title', message: 'common.delete-item', params: {name: recipe.dishName},
-      accept: 'recipes.delete-accept'}}).afterClosed().subscribe(async accepted => {
+        accept: 'recipes.delete-accept'}}).afterClosed().subscribe(async accepted => {
       if (!accepted) return;
       try {
         await this.store.deleteRecipe(recipe);
