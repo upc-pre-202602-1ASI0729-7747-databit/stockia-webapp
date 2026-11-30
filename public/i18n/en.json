@@ -493,7 +493,7 @@
   },
   "plans": {
     "title": "Upgrade plan",
-    "description": "Compare the plans and pay or renew your subscription with Stripe or PayPal.",
+    "description": "Compare the plans and pay or renew your subscription with Stripe.",
     "catalog": "Available plans",
     "active": "Active plan: {{plan}}",
     "current": "Your current plan",
@@ -503,8 +503,22 @@
     "pay-with": "Pay with {{provider}}",
     "pay-plan-with": "Pay the {{plan}} plan with {{provider}}",
     "activated": "✓ Subscription activated: {{plan}} plan.",
-    "simulated-note": "Simulated payment: no real charges are processed.",
-    "processing": "Processing…"
+    "processing": "Processing…",
+    "upgrade": "Upgrade plan",
+    "ask-admin": "Ask the administrator to upgrade the plan.",
+    "redirecting": "Opening Stripe…",
+    "pay-with-simulated": "Pay with {{provider}} (simulated)",
+    "stripe-note": "Stripe in test mode: pay with the card 4242 4242 4242 4242, any future date and any CVC. No real money is charged.",
+    "checkout-cancelled": "You cancelled the payment in Stripe. Your plan did not change.",
+    "checkout-failed": "The payment could not be confirmed with Stripe.",
+    "chosen-on-landing": "Chosen on the website",
+    "limits": {
+      "users-reached": "Your {{plan}} plan allows at most {{max}} user(s). Upgrade the plan to invite more members.",
+      "users-usage": "Users: {{count}} of {{max}} ({{plan}} plan).",
+      "supplies-reached": "Your {{plan}} plan allows up to {{max}} different supplies. Upgrade the plan to add new ones.",
+      "supplies-usage": "Supplies: {{count}} of {{max}} ({{plan}} plan).",
+      "forecast-locked": "Your {{plan}} plan does not include the AI demand forecast or the weather recommendations."
+    }
   },
   "dashboard": {
     "greeting": "Hello, {{name}}",

@@ -493,7 +493,7 @@
   },
   "plans": {
     "title": "Mejorar plan",
-    "description": "Compara los planes y paga o renueva tu suscripción con Stripe o PayPal.",
+    "description": "Compara los planes y paga o renueva tu suscripción con Stripe.",
     "catalog": "Planes disponibles",
     "active": "Plan activo: {{plan}}",
     "current": "Tu plan actual",
@@ -503,8 +503,22 @@
     "pay-with": "Pagar con {{provider}}",
     "pay-plan-with": "Pagar el plan {{plan}} con {{provider}}",
     "activated": "✓ Suscripción activada: plan {{plan}}.",
-    "simulated-note": "Pago simulado: no se procesan cobros reales.",
-    "processing": "Procesando…"
+    "processing": "Procesando…",
+    "upgrade": "Mejorar plan",
+    "ask-admin": "Pide al administrador que mejore el plan.",
+    "redirecting": "Abriendo Stripe…",
+    "pay-with-simulated": "Pagar con {{provider}} (simulado)",
+    "stripe-note": "Stripe en modo prueba: paga con la tarjeta 4242 4242 4242 4242, cualquier fecha futura y cualquier CVC. No se cobra dinero real.",
+    "checkout-cancelled": "Cancelaste el pago en Stripe. Tu plan no cambió.",
+    "checkout-failed": "No se pudo confirmar el pago con Stripe.",
+    "chosen-on-landing": "Elegido en la web",
+    "limits": {
+      "users-reached": "Tu plan {{plan}} permite máximo {{max}} usuario(s). Mejora el plan para invitar a más miembros.",
+      "users-usage": "Usuarios: {{count}} de {{max}} (plan {{plan}}).",
+      "supplies-reached": "Tu plan {{plan}} permite hasta {{max}} insumos distintos. Mejora el plan para registrar nuevos.",
+      "supplies-usage": "Insumos: {{count}} de {{max}} (plan {{plan}}).",
+      "forecast-locked": "Tu plan {{plan}} no incluye la predicción de demanda con IA ni las recomendaciones por clima."
+    }
   },
   "dashboard": {
     "greeting": "Hola, {{name}}",
