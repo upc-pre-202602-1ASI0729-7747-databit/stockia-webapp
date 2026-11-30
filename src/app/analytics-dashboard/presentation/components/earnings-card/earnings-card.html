@@ -1,0 +1,58 @@
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <div class="header">
+      <div>
+        <mat-card-title>{{ 'earnings.title' | translate }}</mat-card-title>
+        @if (store.earnings(); as earnings) {
+          <mat-card-subtitle>{{ 'earnings.period-range' | translate: {from: (earnings.from | localDate), to: (earnings.to | localDate)} }}</mat-card-subtitle>
+        }
+      </div>
+      <mat-button-toggle-group [value]="store.earningsPeriod()" (change)="select($event.value)" [attr.aria-label]="'earnings.period-label' | translate"
+                               hideSingleSelectionIndicator>
+        @for (period of periods; track period) { <mat-button-toggle [value]="period">{{ 'earnings.periods.' + period | translate }}</mat-button-toggle> }
+      </mat-button-toggle-group>
+    </div>
+  </mat-card-header>
+  <mat-card-content>
+    @if (store.loadingEarnings()) { <mat-progress-bar mode="indeterminate" [attr.aria-label]="'common.loading' | translate"/> }
+    @if (store.earnings(); as earnings) {
+      <div class="figures">
+        <div class="figure main"><span class="muted">{{ 'earnings.profit' | translate }}</span><strong>{{ earnings.profit | money }}</strong>
+          <span [class]="earnings.trend">
+            @switch (earnings.trend) {
+              @case ('up') { {{ 'earnings.change-up' | translate: {percent: earnings.profitChangePercent, previous: (earnings.previousProfit | money)} }} }
+              @case ('down') { {{ 'earnings.change-down' | translate: {percent: -(earnings.profitChangePercent ?? 0), previous: (earnings.previousProfit | money)} }} }
+              @default { {{ 'earnings.change-same' | translate }} }
+            }
+          </span></div>
+        <div class="figure"><span class="muted">{{ 'earnings.revenue' | translate }}</span><strong>{{ earnings.revenue | money }}</strong>
+          <span class="muted">{{ 'earnings.portions' | translate: {count: earnings.portionsSold} }}</span></div>
+        <div class="figure"><span class="muted">{{ 'earnings.cost' | translate }}</span><strong>{{ earnings.cost | money }}</strong>
+          <span class="muted">{{ 'earnings.cost-note' | translate }}</span></div>
+        <div class="figure"><span class="muted">{{ 'earnings.margin' | translate }}</span><strong>{{ earnings.marginPercent }}%</strong>
+          <span class="muted">{{ 'earnings.margin-note' | translate }}</span></div>
+      </div>
+      @if (earnings.series.length > 1) {
+        <figure class="chart" role="group" [attr.aria-label]="'earnings.chart-label' | translate">
+          @for (point of earnings.series; track point.date) {
+            <div class="bar-column" [attr.title]="(point.date | localDate) + ': ' + (point.profit | money)">
+              @if (earnings.series.length <= 7) { <span class="value" aria-hidden="true">{{ point.profit | money }}</span> }
+              <div class="bar" [class.negative]="point.profit < 0" [style.height.%]="height(point.profit, earnings.maxDailyProfit)" aria-hidden="true"></div>
+              <span class="label">{{ point.date | localDate }}</span>
+              <span class="visually-hidden">{{ point.profit | money }}</span>
+            </div>
+          }
+        </figure>
+      }
+      <h3>{{ 'earnings.top-dishes' | translate }}</h3>
+      @if (earnings.topDishes.length) {
+        <ul class="dishes">
+          @for (line of earnings.topDishes; track line.dishName) {
+            <li>{{ 'earnings.dish-line' | translate: {dish: line.dishName, portions: line.portions, profit: (line.profit | money), revenue: (line.revenue | money)} }}</li>
+          }
+        </ul>
+      } @else { <p class="muted">{{ 'earnings.no-sales' | translate }}</p> }
+      @if (earnings.estimatedPrices) { <p class="muted">{{ 'earnings.estimated-note' | translate }}</p> }
+    }
+  </mat-card-content>
+</mat-card>
