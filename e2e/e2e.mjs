@@ -80,8 +80,8 @@ await step('admin dashboard', async () => {
   await page.getByText('Registered supplies').waitFor();
   const heading = await page.locator('h1').first().textContent();
   check('dashboard greets the administrator', heading.includes('Carla Gallardo'), heading);
-  await page.getByText('Weekly savings').waitFor();
-  check('weekly savings card for the administrator', true);
+  await page.getByText('Gross profit').waitFor();
+  check('earnings card for the administrator', true);
   const kpis = await page.locator('.kpis').textContent();
   check('dashboard KPIs from the API', kpis.includes('10'), kpis);
   await shot('02-dashboard');
@@ -196,9 +196,10 @@ await step('team and plans', async () => {
   await snackbar().getByText('Ana Torres was removed from the team.').waitFor();
   check('member removed', true);
   await page.goto(`${BASE}/app/settings/plans`);
-  await page.getByRole('button', {name: 'Pay the Profesional plan with Stripe'}).click();
-  await snackbar().getByText('✓ Subscription activated: Profesional plan.').waitFor();
-  check('plan upgraded with the simulated Stripe checkout', (await page.locator('mat-card.highlighted').textContent()).includes('Your current plan'));
+    await page.getByRole('button', {name: 'Pay the IoT Completo plan with Stripe'}).click();
+  await snackbar().getByText('✓ Subscription activated: IoT Completo plan.').waitFor();
+  check('plan upgraded with the simulated Stripe checkout',
+    (await page.locator('mat-card').filter({hasText: 'IoT Completo'}).textContent()).includes('Your current plan'));
   await shot('08-plans');
   await page.goto(`${BASE}/app/settings/account`);
   await page.getByLabel('Restaurant name').waitFor();
