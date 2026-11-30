@@ -19,6 +19,12 @@
           </ul>
           <p class="price">{{ recipe.price | money }}</p>
           <span class="muted">{{ 'recipes.dish-price' | translate }}</span>
+          @if (recipe.salePrice !== null) {
+            <p class="sale">{{ 'recipes.sale-price' | translate: {price: (recipe.salePrice | money)} }} ·
+              {{ 'recipes.unit-profit' | translate: {profit: (recipe.unitProfit | money), percent: recipe.foodCostPercent} }}</p>
+          } @else {
+            <p class="sale muted">{{ 'recipes.no-sale-price' | translate }}</p>
+          }
         </mat-card-content>
         <mat-card-actions>
           <button mat-flat-button type="button" (click)="sell(recipe)" [disabled]="selling() === recipe.id"

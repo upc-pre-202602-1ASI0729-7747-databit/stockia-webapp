@@ -6,6 +6,13 @@
       <input matInput formControlName="dishName" required [placeholder]="'recipes.placeholders.dish-name' | translate">
       <mat-error>{{ form.controls.dishName | errorMessage }}</mat-error>
     </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'recipes.fields.sale-price' | translate }}</mat-label>
+      <span matTextPrefix>S/&nbsp;</span>
+      <input matInput formControlName="salePrice" inputmode="decimal" [placeholder]="'recipes.placeholders.sale-price' | translate">
+      <mat-hint>{{ 'recipes.sale-price-hint' | translate }}</mat-hint>
+      <mat-error>{{ form.controls.salePrice | errorMessage }}</mat-error>
+    </mat-form-field>
     <h3>{{ 'recipes.columns.ingredients' | translate }}</h3>
     <div formArrayName="ingredients">
       @for (line of lines.controls; track line; let index = $index) {
