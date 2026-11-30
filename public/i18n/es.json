@@ -373,7 +373,7 @@
   },
   "forecast": {
     "title": "Predicción de demanda",
-    "description": "Unidades por plato para los próximos 7 días, predichas por un modelo de Machine Learning con el historial de ventas, feriados, quincenas y el pronóstico del clima.",
+    "description": "Unidades por plato para hoy, los próximos 7 días o los próximos 30 días, predichas por un modelo de Machine Learning con el historial de ventas, feriados, quincenas y el pronóstico del clima.",
     "generate": "Generar nueva predicción (IA)",
     "generating": "Generando…",
     "generated": "Se generó una nueva predicción.",
@@ -383,7 +383,7 @@
     "weather-label": "Clima",
     "generated-at": "Generada",
     "units-per-day": "Unidades proyectadas por día",
-    "chart-label": "Unidades proyectadas para cada uno de los próximos 7 días",
+    "chart-label": "Unidades proyectadas para cada uno de los {{days}} días",
     "units": "unidades",
     "weather": {
       "sunny": "Soleado",
@@ -405,7 +405,15 @@
       "no-dishes": "Crea al menos una receta antes de generar una predicción."
     },
     "per-dish": "Detalle por plato",
-    "temperature": "{{temp}} °C · {{rain}} mm"
+    "temperature": "{{temp}} °C · {{rain}} mm",
+    "total-units": "{{count}} unidades en total",
+    "period": {
+      "label": "Periodo",
+      "DAY": "Hoy",
+      "WEEK": "Semana",
+      "MONTH": "Mes",
+      "days": "{{count}} día(s)"
+    }
   },
   "alerts": {
     "title": "Alertas",
@@ -772,5 +780,28 @@
         "body": "Escribe a soporte@databitecorp.com para consultas sobre estos términos."
       }
     }
+  },
+  "weather": {
+  "title": "Clima de hoy y qué preparar",
+  "temperature": "Máx. {{temp}} °C (lo usual: {{usual}} °C) · {{rain}} mm",
+  "method-ml": "Calculado con el modelo de Machine Learning",
+  "method-baseline": "Calculado con el promedio semanal (poco historial)",
+  "no-change": "El clima de hoy no cambia la demanda esperada: prepara lo de un día normal.",
+  "list-label": "Recomendaciones por plato según el clima de hoy",
+  "check-supplies": "Revisa el stock de: {{supplies}}",
+  "action": {
+    "PREPARE_MORE": "Prepara más {{dish}}: unas {{units}} porciones",
+    "PREPARE_LESS": "Prepara menos {{dish}}: unas {{units}} porciones",
+    "KEEP": "{{dish}}: unas {{units}} porciones, como un día normal"
+  },
+  "reason": {
+    "WARM_DISH_COLD_DAY": "Hace más frío que lo usual: los platos calientes se venden más (normalmente {{usual}}).",
+    "WARM_DISH_RAINY_DAY": "Hoy llueve: los platos calientes se venden más (normalmente {{usual}}).",
+    "WARM_DISH_HOT_DAY": "Hace más calor que lo usual: los platos calientes se venden menos (normalmente {{usual}}).",
+    "COOL_DISH_HOT_DAY": "Hace más calor que lo usual: los platos frescos se venden más (normalmente {{usual}}).",
+    "COOL_DISH_COLD_DAY": "Día frío o lluvioso: los platos frescos se venden menos (normalmente {{usual}}).",
+    "MODEL_WEATHER_EFFECT": "El modelo aprendió de tus ventas que este clima cambia la demanda del plato (normalmente {{usual}}).",
+    "NO_WEATHER_EFFECT": "El clima de hoy no afecta a este plato."
   }
+}
 }

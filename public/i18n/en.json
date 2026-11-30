@@ -373,7 +373,7 @@
   },
   "forecast": {
     "title": "Demand forecast",
-    "description": "Units per dish for the next 7 days, predicted by a Machine Learning model with the sales history, holidays, paydays and the weather forecast.",
+    "description": "Units per dish for today, the next 7 days or the next 30 days, predicted by a Machine Learning model with the sales history, holidays, paydays and the weather forecast.",
     "generate": "Generate new forecast (AI)",
     "generating": "Generating…",
     "generated": "A new forecast was generated.",
@@ -383,7 +383,7 @@
     "weather-label": "Weather",
     "generated-at": "Generated",
     "units-per-day": "Projected units per day",
-    "chart-label": "Projected units for each of the next 7 days",
+    "chart-label": "Projected units for each of the {{days}} days",
     "units": "units",
     "weather": {
       "sunny": "Sunny",
@@ -405,7 +405,15 @@
       "no-dishes": "Create at least one recipe before generating a forecast."
     },
     "per-dish": "Detail per dish",
-    "temperature": "{{temp}} °C · {{rain}} mm"
+    "temperature": "{{temp}} °C · {{rain}} mm",
+    "total-units": "{{count}} units in total",
+    "period": {
+      "label": "Period",
+      "DAY": "Today",
+      "WEEK": "Week",
+      "MONTH": "Month",
+      "days": "{{count}} day(s)"
+    }
   },
   "alerts": {
     "title": "Alerts",
@@ -771,6 +779,29 @@
         "title": "Contact",
         "body": "Write to soporte@databitecorp.com for questions about these terms."
       }
+    }
+  },
+  "weather": {
+    "title": "Today's weather and what to prepare",
+    "temperature": "Max {{temp}} °C (usual: {{usual}} °C) · {{rain}} mm",
+    "method-ml": "Computed with the Machine Learning model",
+    "method-baseline": "Computed with the weekly average (little history)",
+    "no-change": "Today's weather does not change the expected demand: prepare a normal day.",
+    "list-label": "Recommendations per dish for today's weather",
+    "check-supplies": "Check the stock of: {{supplies}}",
+    "action": {
+      "PREPARE_MORE": "Prepare more {{dish}}: about {{units}} portions",
+      "PREPARE_LESS": "Prepare less {{dish}}: about {{units}} portions",
+      "KEEP": "{{dish}}: about {{units}} portions, like a normal day"
+    },
+    "reason": {
+      "WARM_DISH_COLD_DAY": "It is colder than usual: hot dishes sell more (usually {{usual}}).",
+      "WARM_DISH_RAINY_DAY": "It is raining: hot dishes sell more (usually {{usual}}).",
+      "WARM_DISH_HOT_DAY": "It is hotter than usual: hot dishes sell less (usually {{usual}}).",
+      "COOL_DISH_HOT_DAY": "It is hotter than usual: fresh dishes sell more (usually {{usual}}).",
+      "COOL_DISH_COLD_DAY": "Cold or rainy day: fresh dishes sell less (usually {{usual}}).",
+      "MODEL_WEATHER_EFFECT": "The model learned from your sales that this weather changes the demand of the dish (usually {{usual}}).",
+      "NO_WEATHER_EFFECT": "Today's weather does not affect this dish."
     }
   }
 }
