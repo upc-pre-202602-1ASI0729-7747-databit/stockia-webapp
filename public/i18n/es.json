@@ -303,11 +303,13 @@
       "dish-name": "Nombre del plato",
       "supply": "Insumo",
       "quantity": "Cantidad",
-      "required-quantity": "Cantidad requerida"
+      "required-quantity": "Cantidad requerida",
+      "sale-price": "Precio de venta (carta)"
     },
     "placeholders": {
       "dish-name": "Ej. Pizza Margarita",
-      "supply": "Selecciona un insumo…"
+      "supply": "Selecciona un insumo…",
+      "sale-price": "Ej. 38.00"
     },
     "errors": {
       "line": "Elige un insumo.",
@@ -335,7 +337,11 @@
       "EXPIRED": "El lote disponible está vencido. Los productos vencidos no se pueden vender.",
       "INSUFFICIENT": "No hay stock suficiente.",
       "numbers": "Necesario: {{required}} · Utilizable: {{available}}"
-    }
+    },
+    "sale-price-hint": "Opcional. Se usa para calcular las ganancias del dashboard.",
+    "sale-price": "Precio de venta: {{price}}",
+    "unit-profit": "ganancia por porción {{profit}} (insumos {{percent}}%)",
+    "no-sale-price": "Sin precio de venta: edítalo para ver su ganancia."
   },
   "sales": {
     "title": "Historial de ventas",
@@ -803,5 +809,29 @@
     "MODEL_WEATHER_EFFECT": "El modelo aprendió de tus ventas que este clima cambia la demanda del plato (normalmente {{usual}}).",
     "NO_WEATHER_EFFECT": "El clima de hoy no afecta a este plato."
   }
+},"earnings": {
+  "title": "Ganancias",
+  "period-range": "Del {{from}} al {{to}}",
+  "period-label": "Periodo de las ganancias",
+  "periods": {
+    "DAY": "Hoy",
+    "WEEK": "7 días",
+    "MONTH": "30 días"
+  },
+  "profit": "Ganancia bruta",
+  "change-up": "{{percent}}% más que el periodo anterior ({{previous}})",
+  "change-down": "{{percent}}% menos que el periodo anterior ({{previous}})",
+  "change-same": "Sin cambio frente al periodo anterior",
+  "revenue": "Ventas a precio de carta",
+  "portions": "{{count}} porciones vendidas",
+  "cost": "Costo de insumos",
+  "cost-note": "Lo que costaron los ingredientes vendidos",
+  "margin": "Margen",
+  "margin-note": "Ganancia sobre ventas",
+  "chart-label": "Ganancia de cada día del periodo",
+  "top-dishes": "Platos que más ganan",
+  "dish-line": "{{dish}}: {{portions}} porciones · ganancia {{profit}} de {{revenue}}",
+  "no-sales": "No hay ventas confirmadas en este periodo.",
+  "estimated-note": "Algunos platos no tienen precio de venta: se estimó con un costo de insumos del 35% del precio. Ponles precio en Recetas para un cálculo exacto."
 }
 }
