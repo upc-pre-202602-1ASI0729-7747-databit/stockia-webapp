@@ -1,12 +1,19 @@
 <section class="page">
   <header class="page-header">
     <div><h1>{{ 'team.title' | translate }}</h1><p>{{ 'team.description' | translate }}</p></div>
-    <button mat-flat-button type="button" (click)="showInvite.set(!showInvite())" [attr.aria-expanded]="showInvite()">
+    <button mat-flat-button type="button" (click)="showInvite.set(!showInvite())" [attr.aria-expanded]="showInvite()" [disabled]="!canInvite()">
       <mat-icon>person_add</mat-icon>{{ 'team.invite' | translate }}
     </button>
   </header>
+  @if (subscriptionStore.limits(); as limits) {
+    @if (!canInvite()) {
+      <app-plan-limit-banner message="plans.limits.users-reached" [params]="{plan: limits.planName, max: limits.maxUsers}"/>
+    } @else if (limits.maxUsers !== null) {
+      <p class="muted">{{ 'plans.limits.users-usage' | translate: {count: iamStore.users().length, max: limits.maxUsers, plan: limits.planName} }}</p>
+    }
+  }
 
-  @if (showInvite()) {
+  @if (showInvite() && canInvite()) {
     <mat-card appearance="outlined">
       <mat-card-header><mat-card-title>{{ 'team.invite-title' | translate }}</mat-card-title></mat-card-header>
       <mat-card-content>

@@ -20,3 +20,18 @@ export interface SubscriptionResource extends BaseResource {
   renewalDate: string;
   paymentMethod: PaymentMethod;
 }
+
+/** GET /subscriptions/current/limits (null = unlimited). */
+export interface PlanLimitsResource {
+  planName: string;
+  maxUsers: number | null;
+  maxSupplies: number | null;
+  demandForecast: boolean;
+  iotSensors: boolean;
+}
+
+/** POST /subscriptions/stripe-checkout: the Stripe payment page. */
+export interface StripeCheckoutResource {
+  sessionId: string;
+  url: string;
+}
