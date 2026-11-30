@@ -1,21 +1,19 @@
-import {SavingsLine} from '../domain/model/weekly-savings.entity';
+import {EarningsLine, EarningsPeriod, EarningsPoint} from '../domain/model/earnings.entity';
 
-/** GET /dashboard/weekly-savings */
-export interface WeeklySavingsResource {
+/** GET /dashboard/earnings?period=DAY|WEEK|MONTH */
+export interface EarningsResource {
+  period: EarningsPeriod;
   from: string;
   to: string;
-  estimatedSavings: number;
-  rescuedValue: number;
-  previousRescuedValue: number;
-  wasteValue: number;
-  previousWasteValue: number;
-  wasteReduction: number;
-  confirmedSales: number;
-  portionsSold: number;
   revenue: number;
+  cost: number;
+  profit: number;
+  marginPercent: number;
   previousRevenue: number;
-  projectedUnitsNextWeek: number;
-  forecastConfidence: number | null;
-  topRescued: SavingsLine[];
-  wasted: SavingsLine[];
+  previousProfit: number;
+  profitChangePercent: number | null;
+  portionsSold: number;
+  estimatedPrices: boolean;
+  series: EarningsPoint[];
+  topDishes: EarningsLine[];
 }

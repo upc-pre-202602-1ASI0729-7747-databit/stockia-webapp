@@ -22,7 +22,7 @@
         <span class="muted">{{ 'dashboard.pending-alerts' | translate }}</span><strong>{{ summary.pendingAlerts }}</strong></mat-card-content></mat-card>
     </div>
   }
-  @if (iamStore.isAdmin() && store.savings(); as savings) { <app-weekly-savings-card [savings]="savings"/> }
+  @if (iamStore.isAdmin()) { <app-earnings-card/> }
   <div class="panels">
     <mat-card appearance="outlined">
       <mat-card-header><mat-card-title>{{ 'dashboard.critical-items' | translate }}</mat-card-title></mat-card-header>

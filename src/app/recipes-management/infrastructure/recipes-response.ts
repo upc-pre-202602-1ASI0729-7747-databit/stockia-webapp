@@ -7,6 +7,7 @@ export interface RecipeResource extends BaseResource {
   active?: boolean;
   ingredients: RecipeIngredient[];
   price?: number;
+  salePrice?: number | null;
 }
 
 /** What the API expects to create or edit a recipe: supplies by id with their quantity. */
@@ -14,6 +15,7 @@ export interface SaveRecipeResource extends BaseResource {
   id: number;
   dishName: string;
   ingredients: {inventoryItemId: number; quantityRequired: string}[];
+  salePrice: number | null;
 }
 
 export interface RecipesResponse extends BaseResponse {

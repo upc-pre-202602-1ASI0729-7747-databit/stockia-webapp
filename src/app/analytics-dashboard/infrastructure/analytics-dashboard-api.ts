@@ -6,9 +6,9 @@ import {BaseApi} from '../../shared/infrastructure/base-api';
 import {ApiError} from '../../shared/infrastructure/api-error';
 import {environment} from '../../../environments/environment';
 import {DashboardSummary} from '../domain/model/dashboard-summary.entity';
-import {WeeklySavings} from '../domain/model/weekly-savings.entity';
-import {WeeklySavingsAssembler} from './weekly-savings-assembler';
-import {WeeklySavingsResource} from './dashboard-response';
+import {Earnings, EarningsPeriod} from '../domain/model/earnings.entity';
+import {EarningsAssembler} from './earnings-assembler';
+import {EarningsResource} from './dashboard-response';
 
 /**
  * Facade of the Analytics &amp; Dashboard API (read only: it composes the other bounded contexts).
@@ -18,16 +18,17 @@ import {WeeklySavingsResource} from './dashboard-response';
 export class AnalyticsDashboardApi extends BaseApi {
   private readonly http = inject(HttpClient);
   private readonly endpointUrl = `${environment.platformProviderApiBaseUrl}${environment.platformProviderDashboardEndpointPath}`;
-  private readonly savingsAssembler = new WeeklySavingsAssembler();
+  private readonly earningsAssembler = new EarningsAssembler();
 
   getSummary(): Observable<DashboardSummary> {
     return this.http.get<DashboardSummary>(`${this.endpointUrl}/summary`)
       .pipe(catchError(error => throwError(() => ApiError.from(error))));
   }
 
-  getWeeklySavings(): Observable<WeeklySavings> {
-    return this.http.get<WeeklySavingsResource>(`${this.endpointUrl}/weekly-savings`).pipe(
-      map(resource => this.savingsAssembler.toEntityFromResource(resource)),
+  /** Earnings of today (DAY), the last 7 days (WEEK) or the last 30 days (MONTH). */
+  getEarnings(period: EarningsPeriod): Observable<Earnings> {
+    return this.http.get<EarningsResource>(`${this.endpointUrl}/earnings`, {params: {period}}).pipe(
+      map(resource => this.earningsAssembler.toEntityFromResource(resource)),
       catchError(error => throwError(() => ApiError.from(error))));
   }
 }
