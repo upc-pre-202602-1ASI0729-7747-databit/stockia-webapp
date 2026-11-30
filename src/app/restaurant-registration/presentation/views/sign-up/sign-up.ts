@@ -1,4 +1,4 @@
-import {Component, inject, signal} from '@angular/core';
+import {Component, inject, input, signal} from '@angular/core';
 import {Router, RouterLink} from '@angular/router';
 import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatFormFieldModule} from '@angular/material/form-field';
@@ -27,6 +27,8 @@ export class SignUp {
   private readonly registrationStore = inject(RestaurantRegistrationStore);
   private readonly router = inject(Router);
   private readonly notifications = inject(NotificationService);
+  /** ?plan=profesional | iot-completo when the plan was chosen on the landing page. */
+  readonly plan = input<string>();
   protected readonly submitting = signal(false);
   protected readonly form = inject(FormBuilder).nonNullable.group({
     fullName: ['', [Validators.required, Validators.minLength(3)]],
@@ -44,7 +46,9 @@ export class SignUp {
       const {fullName, restaurantName, email, password} = this.form.getRawValue();
       const owner = await this.registrationStore.register(new RegisterRestaurantCommand(fullName, restaurantName, email, password));
       this.notifications.success('auth.sign-up.welcome', {name: owner.fullName});
-      await this.router.navigate(['/app/dashboard']);
+      const plan = this.plan();
+      if (plan && plan !== 'esencial') await this.router.navigate(['/app/settings/plans'], {queryParams: {plan}});
+      else await this.router.navigate(['/app/dashboard']);
     } catch (error) {
       this.notifications.error(error, 'auth.sign-up.error');
     } finally {
